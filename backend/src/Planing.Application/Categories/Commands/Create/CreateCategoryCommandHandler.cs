@@ -1,5 +1,4 @@
-﻿using Application.Shared.Abstractions;
-using Core.Shared.ResultModels;
+using Application.Shared.Abstractions;
 using Core.Shared.ResultModelsl;
 using Planing.Core.Categories;
 
@@ -14,15 +13,7 @@ internal class CreateCategoryCommandHandler(ICategoryRepository repo) : ICommand
         {
             return Result<Guid>.Failure(category.Error!);
         }
-        try
-        {
-            await repo.CreateAsync(category, cancellationToken);
-
-        }
-        catch (Exception ex)
-        {
-            return Result<Guid>.Failure(new ErrorModel(ErrorType.DatabaseError, ex.Message));
-        }
+        await repo.CreateAsync(category, cancellationToken);
         return Result<Guid>.Success(category.Id);
     }
 }

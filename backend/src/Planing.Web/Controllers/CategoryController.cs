@@ -1,4 +1,4 @@
-﻿using Application.Shared.Abstractions;
+using Application.Shared.Abstractions;
 using Contracts.Responses;
 using Microsoft.AspNetCore.Mvc;
 using Planing.Application.Categories.Commands.Create;
@@ -6,6 +6,7 @@ using Planing.Application.Categories.Commands.Delete;
 using Planing.Application.Categories.Commands.Update;
 using Planing.Application.Categories.Queries.GetAll;
 using Planing.Application.Categories.Queries.GetById;
+using Web.Shared;
 
 namespace Planing.Web.Controllers
 {
@@ -20,7 +21,7 @@ namespace Planing.Web.Controllers
             var result = await handler.HandleAsync(new GetCategoriesQuery(), token);
             if (result.IsFailure)
             {
-                return BadRequest(result.Error);
+                return EndpointProblemHelper.HandleError(result.Error!);
             }
 
             return Ok(result.Value);
@@ -29,11 +30,16 @@ namespace Planing.Web.Controllers
         [HttpGet("categories/{id}")]
         public async Task<ActionResult<CategoryResponse>> GetCategoryById(
             [FromRoute] Guid id, 
-            IQueryHandler<CategoryResponse, GetCategoryByIdQuery> handler,
+            [FromServices] IQueryHandler<CategoryResponse, GetCategoryByIdQuery> handler,
             CancellationToken cancellationToken)
         {
             var result = await handler.HandleAsync(new GetCategoryByIdQuery(id), cancellationToken);
-            return Ok(result);
+            if (result.IsFailure)
+            {
+                return EndpointProblemHelper.HandleError(result.Error!);
+            }
+
+            return Ok(result.Value);
         }
 
         [HttpPost("categories")]
@@ -45,7 +51,7 @@ namespace Planing.Web.Controllers
             var result = await commandHandler.HandleAsync(new CreateCategoryCommand(categoryName), cancellationToken);
             if (result.IsFailure)
             {
-                return BadRequest(result.Error);
+                return EndpointProblemHelper.HandleError(result.Error!);
             }
 
             return StatusCode(StatusCodes.Status201Created, new { id = result.Value });
@@ -53,7 +59,8 @@ namespace Planing.Web.Controllers
 
         [HttpPut("categories/{id}")]
         public async Task<IActionResult> UpdateCategory(
-            [FromRoute] Guid id, string newCategoryName,
+            [FromRoute] Guid id,
+            [FromBody] string newCategoryName,
             [FromServices] ICommandHandler<Guid, UpdateCategoryCommand> commandHandler,
             CancellationToken cancellationToken)
         {
@@ -61,7 +68,7 @@ namespace Planing.Web.Controllers
             var result = await commandHandler.HandleAsync(cmd, cancellationToken);
             if (result.IsFailure)
             {
-                return BadRequest(result.Error);
+                return EndpointProblemHelper.HandleError(result.Error!);
             }
             return Ok();
         }
@@ -69,28 +76,16 @@ namespace Planing.Web.Controllers
         [HttpDelete("categories/{id}")]
         public async Task<IActionResult> DeleteCategory(
             [FromRoute] Guid id,
-            ICommandHandler<Guid, DeleteCategoryCommand> commandHandler,
+            [FromServices] ICommandHandler<DeleteCategoryCommand> commandHandler,
             CancellationToken cancellationToken)
         {
             var cmd = new DeleteCategoryCommand(id);
             var result = await commandHandler.HandleAsync(cmd, cancellationToken);
             if (result.IsFailure)
             {
-                return BadRequest(result.Error);
+                return EndpointProblemHelper.HandleError(result.Error!);
             }
             return NoContent();
-        }
-
-        [HttpGet("categories/{categoryId}/plans")]
-        public async Task<IActionResult> GetCategoryPlans([FromRoute] Guid categoryId)
-        {
-            return Ok();
-        }
-
-        [HttpGet("categories/{categoryId}/goals")]
-        public async Task<IActionResult> GetCategoryGoals([FromRoute] Guid categoryId)
-        {
-            return Ok();
         }
     }
 }

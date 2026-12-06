@@ -1,4 +1,4 @@
-﻿using Application.Shared.Abstractions;
+using Application.Shared.Abstractions;
 using Core.Shared.ResultModels;
 using Core.Shared.ResultModelsl;
 
@@ -14,13 +14,10 @@ internal class DeleteCategoryCommandHandler(ICategoryRepository repo) : ICommand
             return Result.Failure(new ErrorModel(ErrorType.NotFound, "Category not found"));
         }
 
-        try
+        if (!await repo.TryDeleteAsync(category, cancellationToken))
         {
-            await repo.DeleteAsync(category, cancellationToken);
-        }
-        catch (Exception ex)
-        {
-            return Result.Failure(new ErrorModel(ErrorType.DatabaseError, ex.Message));
+            return Result.Failure(new ErrorModel(
+                ErrorType.Conflict, "Move the related goals and plans before deleting this category."));
         }
 
         return Result.Success();

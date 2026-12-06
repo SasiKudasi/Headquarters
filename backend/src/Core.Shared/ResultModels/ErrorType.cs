@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -10,5 +10,6 @@ namespace Core.Shared.ResultModels
         ApplicationError,
         NotFound,
         DatabaseError,
+        Conflict,
     }
 }

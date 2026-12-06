@@ -1,4 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
+using Npgsql;
 using Planing.Application.Categories;
 using Planing.Core.Categories;
 
@@ -13,7 +14,7 @@ public class CategortyRepository(AppDbContext dbContext) : ICategoryRepository
             .FirstOrDefaultAsync(c => c.Id == id, cancellationToken);
     }
 
-    public async Task<IReadOnlyList<Category?>> GetAllAsync(CancellationToken cancellationToken)
+    public async Task<IReadOnlyList<Category>> GetAllAsync(CancellationToken cancellationToken)
     {
         return await dbContext.Categories
             .AsNoTracking()
@@ -32,10 +33,23 @@ public class CategortyRepository(AppDbContext dbContext) : ICategoryRepository
         await dbContext.SaveChangesAsync(cancellationToken);
     }
 
-    public async Task DeleteAsync(Category category, CancellationToken cancellationToken)
+    public async Task<bool> TryDeleteAsync(Category category, CancellationToken cancellationToken)
     {
         dbContext.Categories.Remove(category);
-        await dbContext.SaveChangesAsync(cancellationToken);
+        try
+        {
+            await dbContext.SaveChangesAsync(cancellationToken);
+            return true;
+        }
+        catch (DbUpdateException ex) when (ex.InnerException is PostgresException
+        {
+            SqlState: PostgresErrorCodes.ForeignKeyViolation,
+            ConstraintName: "FK_Goals_Categories_CategoryId" or "FK_Plans_Categories_CategoryId"
+        })
+        {
+            dbContext.Entry(category).State = EntityState.Detached;
+            return false;
+        }
     }
 
 }

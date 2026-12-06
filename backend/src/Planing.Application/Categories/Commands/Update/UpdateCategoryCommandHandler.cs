@@ -1,4 +1,4 @@
-﻿using Application.Shared.Abstractions;
+using Application.Shared.Abstractions;
 using Core.Shared.ResultModels;
 using Core.Shared.ResultModelsl;
 
@@ -14,20 +14,13 @@ internal class UpdateCategoryCommandHandler(ICategoryRepository repo) : ICommand
             return Result<Guid>.Failure(new ErrorModel(ErrorType.NotFound, "Category not found"));
         }
 
-        try
+        category.UpdateName(command.Name);
+        if (!category.IsValid)
         {
-            category.UpdateName(command.Name);
-            if (!category.IsValid)
-            {
-                return Result<Guid>.Failure(category.Error!);
-            }
-            await repo.UpdateAsync(category, cancellationToken);
-            return Result<Guid>.Success(category.Id);
+            return Result<Guid>.Failure(category.Error!);
+        }
 
-        }
-        catch (Exception ex)
-        {
-            return Result<Guid>.Failure(new ErrorModel(ErrorType.DatabaseError, ex.Message));
-        }
+        await repo.UpdateAsync(category, cancellationToken);
+        return Result<Guid>.Success(category.Id);
     }
 }

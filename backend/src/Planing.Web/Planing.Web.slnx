@@ -10,6 +10,7 @@
     <Project Path="../Application.Shared/Application.Shared.csproj" Id="c889833e-79c2-4abf-b998-1440dd5560e9" />
     <Project Path="../Contracts/Contracts.csproj" Id="fa6e40a9-b642-45e7-81bc-61aff9508d15" />
     <Project Path="../Core.Shared/Core.Shared.csproj" Id="f940ad00-29e4-4931-8be4-5333488e63c5" />
+    <Project Path="../Web.Shared/Web.Shared.csproj" Id="42a5b3e6-dcac-420b-8a15-a18f842f6690" />
   </Folder>
   <Folder Name="/WishList/" />
 </Solution>
