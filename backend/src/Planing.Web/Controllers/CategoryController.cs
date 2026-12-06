@@ -8,84 +8,83 @@ using Planing.Application.Categories.Queries.GetAll;
 using Planing.Application.Categories.Queries.GetById;
 using Web.Shared;
 
-namespace Planing.Web.Controllers
+namespace Planing.Web.Controllers;
+
+[ApiController]
+public class CategoryController : ControllerBase
 {
-    [ApiController]
-    public class CategoryController : ControllerBase
+    [HttpGet("categories")]
+    public async Task<ActionResult<IReadOnlyList<CategoryResponse>>> GetCategories(
+        [FromServices] IQueryHandler<IReadOnlyList<CategoryResponse>, GetCategoriesQuery> handler,
+        CancellationToken token)
     {
-        [HttpGet("categories")]
-        public async Task<ActionResult<IReadOnlyList<CategoryResponse>>> GetCategories(
-            [FromServices] IQueryHandler<IReadOnlyList<CategoryResponse>, GetCategoriesQuery> handler,
-            CancellationToken token)
+        var result = await handler.HandleAsync(new GetCategoriesQuery(), token);
+        if (result.IsFailure)
         {
-            var result = await handler.HandleAsync(new GetCategoriesQuery(), token);
-            if (result.IsFailure)
-            {
-                return EndpointProblemHelper.HandleError(result.Error!);
-            }
-
-            return Ok(result.Value);
+            return EndpointProblemHelper.HandleError(result.Error!);
         }
 
-        [HttpGet("categories/{id}")]
-        public async Task<ActionResult<CategoryResponse>> GetCategoryById(
-            [FromRoute] Guid id, 
-            [FromServices] IQueryHandler<CategoryResponse, GetCategoryByIdQuery> handler,
-            CancellationToken cancellationToken)
-        {
-            var result = await handler.HandleAsync(new GetCategoryByIdQuery(id), cancellationToken);
-            if (result.IsFailure)
-            {
-                return EndpointProblemHelper.HandleError(result.Error!);
-            }
+        return Ok(result.Value);
+    }
 
-            return Ok(result.Value);
+    [HttpGet("categories/{id}")]
+    public async Task<ActionResult<CategoryResponse>> GetCategoryById(
+        [FromRoute] Guid id, 
+        [FromServices] IQueryHandler<CategoryResponse, GetCategoryByIdQuery> handler,
+        CancellationToken cancellationToken)
+    {
+        var result = await handler.HandleAsync(new GetCategoryByIdQuery(id), cancellationToken);
+        if (result.IsFailure)
+        {
+            return EndpointProblemHelper.HandleError(result.Error!);
         }
 
-        [HttpPost("categories")]
-        public async Task<IActionResult> CreateCategory(
-            [FromBody] string categoryName,
-            [FromServices] ICommandHandler<Guid, CreateCategoryCommand> commandHandler,
-            CancellationToken cancellationToken)
-        {
-            var result = await commandHandler.HandleAsync(new CreateCategoryCommand(categoryName), cancellationToken);
-            if (result.IsFailure)
-            {
-                return EndpointProblemHelper.HandleError(result.Error!);
-            }
+        return Ok(result.Value);
+    }
 
-            return StatusCode(StatusCodes.Status201Created, new { id = result.Value });
+    [HttpPost("categories")]
+    public async Task<IActionResult> CreateCategory(
+        [FromBody] string categoryName,
+        [FromServices] ICommandHandler<Guid, CreateCategoryCommand> commandHandler,
+        CancellationToken cancellationToken)
+    {
+        var result = await commandHandler.HandleAsync(new CreateCategoryCommand(categoryName), cancellationToken);
+        if (result.IsFailure)
+        {
+            return EndpointProblemHelper.HandleError(result.Error!);
         }
 
-        [HttpPut("categories/{id}")]
-        public async Task<IActionResult> UpdateCategory(
-            [FromRoute] Guid id,
-            [FromBody] string newCategoryName,
-            [FromServices] ICommandHandler<Guid, UpdateCategoryCommand> commandHandler,
-            CancellationToken cancellationToken)
-        {
-            var cmd = new UpdateCategoryCommand(id, newCategoryName);
-            var result = await commandHandler.HandleAsync(cmd, cancellationToken);
-            if (result.IsFailure)
-            {
-                return EndpointProblemHelper.HandleError(result.Error!);
-            }
-            return Ok();
-        }
+        return StatusCode(StatusCodes.Status201Created, new { id = result.Value });
+    }
 
-        [HttpDelete("categories/{id}")]
-        public async Task<IActionResult> DeleteCategory(
-            [FromRoute] Guid id,
-            [FromServices] ICommandHandler<DeleteCategoryCommand> commandHandler,
-            CancellationToken cancellationToken)
+    [HttpPut("categories/{id}")]
+    public async Task<IActionResult> UpdateCategory(
+        [FromRoute] Guid id,
+        [FromBody] string newCategoryName,
+        [FromServices] ICommandHandler<Guid, UpdateCategoryCommand> commandHandler,
+        CancellationToken cancellationToken)
+    {
+        var cmd = new UpdateCategoryCommand(id, newCategoryName);
+        var result = await commandHandler.HandleAsync(cmd, cancellationToken);
+        if (result.IsFailure)
         {
-            var cmd = new DeleteCategoryCommand(id);
-            var result = await commandHandler.HandleAsync(cmd, cancellationToken);
-            if (result.IsFailure)
-            {
-                return EndpointProblemHelper.HandleError(result.Error!);
-            }
-            return NoContent();
+            return EndpointProblemHelper.HandleError(result.Error!);
         }
+        return Ok();
+    }
+
+    [HttpDelete("categories/{id}")]
+    public async Task<IActionResult> DeleteCategory(
+        [FromRoute] Guid id,
+        [FromServices] ICommandHandler<DeleteCategoryCommand> commandHandler,
+        CancellationToken cancellationToken)
+    {
+        var cmd = new DeleteCategoryCommand(id);
+        var result = await commandHandler.HandleAsync(cmd, cancellationToken);
+        if (result.IsFailure)
+        {
+            return EndpointProblemHelper.HandleError(result.Error!);
+        }
+        return NoContent();
     }
 }
