@@ -5,6 +5,7 @@ using Planing.Application.Categories.Commands.Create;
 using Planing.Application.Categories.Commands.Delete;
 using Planing.Application.Categories.Commands.Update;
 using Planing.Application.Categories.Queries.GetAll;
+using Planing.Application.Categories.Queries.GetById;
 
 namespace Planing.Web.Controllers
 {
@@ -26,9 +27,12 @@ namespace Planing.Web.Controllers
         }
 
         [HttpGet("categories/{id}")]
-        public async Task<ActionResult<CategoryResponse>> GetCategoryById([FromRoute] Guid id, CancellationToken cancellationToken)
+        public async Task<ActionResult<CategoryResponse>> GetCategoryById(
+            [FromRoute] Guid id, 
+            IQueryHandler<CategoryResponse, GetCategoryByIdQuery> handler,
+            CancellationToken cancellationToken)
         {
-            var result = new CategoryResponse();
+            var result = await handler.HandleAsync(new GetCategoryByIdQuery(id), cancellationToken);
             return Ok(result);
         }
 

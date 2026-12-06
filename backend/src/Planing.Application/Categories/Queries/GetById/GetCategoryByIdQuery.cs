@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using Application.Shared.Abstractions;
 
-namespace Planing.Application.Categories.Queries.GetById
-{
-    internal class GetCategoryByIdQuery
-    {
-    }
-}
+namespace Planing.Application.Categories.Queries.GetById;
+public record GetCategoryByIdQuery(Guid Id) : IQuery;

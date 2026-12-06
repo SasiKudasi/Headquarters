@@ -5,6 +5,7 @@ using Planing.Application.Categories.Commands.Create;
 using Planing.Application.Categories.Commands.Delete;
 using Planing.Application.Categories.Commands.Update;
 using Planing.Application.Categories.Queries.GetAll;
+using Planing.Application.Categories.Queries.GetById;
 
 namespace Planing.Application;
 
@@ -23,6 +24,7 @@ public static class ApplicationDIExtensions
         public IServiceCollection AddQueries()
         {
             services.AddScoped<IQueryHandler<IReadOnlyList<CategoryResponse>, GetCategoriesQuery>, GetCategoriesQueryHandler>();
+            services.AddScoped<IQueryHandler<CategoryResponse, GetCategoryByIdQuery>, GetCategoryByIdQueryHandler>();
             return services;
         }
     }
