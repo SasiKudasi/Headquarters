@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/Analytics/" />
+  <Folder Name="/Planing/">
+    <Project Path="../Planing.Application/Planing.Application.csproj" Id="31981dd2-20a4-447d-880f-070d4a3d0027" />
+    <Project Path="../Planing.Core/Planing.Core.csproj" Id="ffabb357-84c0-4b47-bc15-d5047f223ac3" />
+    <Project Path="../Planing.Infrastructure/Planing.Infrastructure.Database.csproj" Id="fd33984c-1503-4e08-896f-6639a260ed93" />
+    <Project Path="Planing.Web.csproj" />
+  </Folder>
+  <Folder Name="/Shared/">
+    <Project Path="../Application.Shared/Application.Shared.csproj" Id="c889833e-79c2-4abf-b998-1440dd5560e9" />
+    <Project Path="../Contracts/Contracts.csproj" Id="fa6e40a9-b642-45e7-81bc-61aff9508d15" />
+    <Project Path="../Core.Shared/Core.Shared.csproj" Id="f940ad00-29e4-4931-8be4-5333488e63c5" />
+  </Folder>
+  <Folder Name="/WishList/" />
+</Solution>
