@@ -1,4 +1,5 @@
 ﻿using Planing.Application;
+using Planing.Infrastructure.Database.Repositories;
 
 namespace Planing.Web
 {
@@ -10,6 +11,7 @@ namespace Planing.Web
             {
                 builder.Services.AddCommandHandlers();
                 builder.Services.AddQueries();
+                builder.Services.AddRepositories();
                 return builder;
             }
         }

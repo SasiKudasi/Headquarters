@@ -8,6 +8,7 @@ namespace Core.Shared.ResultModels
     {
         ValidationError,
         ApplicationError,
-        NotFound
+        NotFound,
+        DatabaseError,
     }
 }
