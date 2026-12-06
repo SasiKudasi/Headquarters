@@ -2,11 +2,11 @@
 using Planing.Core.Categories;
 using Planing.Core.Goals;
 using Planing.Core.Plans;
-using Planing.Infrastructure.Configurations;
+using Planing.Infrastructure.Database.Configurations;
 
 namespace Planing.Infrastructure.Database;
 
-internal class AppDbContext : DbContext
+public class AppDbContext : DbContext
 {
 
     public DbSet<Category> Categories { get; init; }

@@ -22,7 +22,7 @@ public static class ApplicationDIExtensions
 
         public IServiceCollection AddQueries()
         {
-            services.AddScoped<IQueryHandler<IReadOnlyList<CategoryResponse>, GetCategoriesQuery>>();
+            services.AddScoped<IQueryHandler<IReadOnlyList<CategoryResponse>, GetCategoriesQuery>, GetCategoriesQueryHandler>();
             return services;
         }
     }
