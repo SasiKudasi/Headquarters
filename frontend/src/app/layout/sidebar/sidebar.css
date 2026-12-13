@@ -1,0 +1,33 @@
+.sidebar {
+    background-color: darkred;
+    width: 240px;
+    padding: 16px;
+}
+.sidebar nav {
+    background-color: green;
+}
+
+.sidebar ul {
+    list-style-type: none;
+    background-color: blue;
+    padding: 8px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.sidebar li {
+    background-color: orange;
+}
+
+.sidebar a {
+    color: #fff;
+    text-decoration: none;
+    display: block;
+padding: 12px;
+border-radius: 6px;
+}
+
+.sidebar a:hover {
+    background-color: purple;
+}
