@@ -2,6 +2,7 @@
     background-color: darkred;
     width: 240px;
     padding: 16px;
+    box-sizing: border-box;
 }
 .sidebar nav {
     background-color: green;
@@ -24,8 +25,8 @@
     color: #fff;
     text-decoration: none;
     display: block;
-padding: 12px;
-border-radius: 6px;
+    padding: 12px;
+    border-radius: 6px;
 }
 
 .sidebar a:hover {
