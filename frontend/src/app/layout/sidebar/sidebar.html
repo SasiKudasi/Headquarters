@@ -1,10 +1,13 @@
 <aside class="sidebar">
     <nav>
         <ul>
-            <li><a href="/">Главная</a></li>
-            <li><a href="/categories">Категории</a></li>
-            <li><a href="/goals">Цели</a></li>
-            <li><a href="/plans">Планы</a></li>
+            <li><a routerLink="/" 
+                routerLinkActive="active"
+                [routerLinkActiveOptions]="{ exact: true }"
+                >Главная</a></li>
+            <li><a routerLink="/categories" routerLinkActive="active">Категории</a></li>
+            <li><a routerLink="/goals" routerLinkActive="active">Цели</a></li>
+            <li><a routerLink="/plans" routerLinkActive="active">Планы</a></li>
         </ul>
     </nav>
 </aside>
