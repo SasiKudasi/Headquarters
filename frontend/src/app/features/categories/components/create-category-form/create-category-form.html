@@ -1,0 +1,8 @@
+<div class="create-category-form-container">
+    <form class="form" [formGroup]="createCategoryForm" (ngSubmit)="createCategory()">
+        <h3>Создать новую категорию</h3>
+        <label for="category-name">Название категории:</label>
+        <input class="form-input" type="text" id="category-name" formControlName="name">
+        <button class="form-button" type="submit">Создать категорию</button>
+    </form>
+</div>

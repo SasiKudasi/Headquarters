@@ -1,0 +1,26 @@
+.form {
+    background-color: #f9f9f9;
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: stretch;
+    border-radius: 12px;
+    padding: 24px;
+
+}
+
+.form .form-button {
+    align-self: flex-end;
+}
+
+.create-category-form-container{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background-color: rgba(68, 13, 13, 0.5);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
