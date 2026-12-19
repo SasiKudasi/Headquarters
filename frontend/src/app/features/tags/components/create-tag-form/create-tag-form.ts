@@ -46,6 +46,14 @@ export class CreateTagForm implements OnInit {
   }
 
 
+  protected onSubmit(): void {
+    if (this.editingTag()) {
+      this.updateTag();
+    } else {
+      this.createTag();
+    }
+  }
+
   protected updateTag(): void {
     const id = this.editingTag()?.id;
     const name = this.createTagForm.controls.name.value || '';
