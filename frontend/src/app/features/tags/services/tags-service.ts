@@ -27,4 +27,12 @@ export class TagsService {
     return this.http.delete<void>(`${this.baseUrl}/tags/${id}`);
   }
 
+  public updateTag(id: string, name: string): Observable<void> {
+    const body = JSON.stringify(name);
+    return this.http.put<void>(`${this.baseUrl}/tags/${id}`, body, {
+      headers: {
+        'Content-Type': 'application/json'
+      }
+    });
+  }
 }

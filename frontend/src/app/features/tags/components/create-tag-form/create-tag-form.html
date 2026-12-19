@@ -1,10 +1,18 @@
 <div class="create-tag-form-container">
     <form class="form" [formGroup]="createTagForm" (ngSubmit)="createTag()">
-        <h3>Создать новый тег</h3>
+        @if(this.editingTag() !== null) {
+            <h3>Редактировать тег</h3>
+        } @else {
+            <h3>Создать новый тег</h3>
+        }
         <label for="tag-name">Название тега:</label>
         <input class="form-input" type="text" id="tag-name" formControlName="name">
         <div class="create-tag-form-buttons">
-            <button class="form-button" type="submit">Создать тег</button>
+            @if(this.editingTag() !== null) {
+                <button class="form-button" type="button" (click)="updateTag()">Сохранить изменения</button>
+            } @else {
+                <button class="form-button" type="submit">Создать тег</button>
+            }
             <button class="form-button" type="button" (click)="cancel()">Отмена</button>
         </div>
     </form>

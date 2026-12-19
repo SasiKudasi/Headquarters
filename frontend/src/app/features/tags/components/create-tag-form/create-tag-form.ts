@@ -1,4 +1,4 @@
-import { Component, inject, output } from '@angular/core';
+import { Component, inject, input, OnInit, output } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { TagsService } from '../../services/tags-service';
 import { TagResponse } from '../../models/tag-response';
@@ -9,14 +9,24 @@ import { TagResponse } from '../../models/tag-response';
   templateUrl: './create-tag-form.html',
   styleUrl: './create-tag-form.css',
 })
-export class CreateTagForm {
+export class CreateTagForm implements OnInit {
+
   private readonly tagsService = inject(TagsService);
   readonly tagCreated = output<TagResponse>();
   readonly tagCreationCancelled = output<void>();
+  readonly editingTag = input<TagResponse | null>();
+  readonly tagUpdated = output<TagResponse>();
   readonly createTagForm = new FormGroup({
     name: new FormControl('', { nonNullable: true })
   });
 
+
+  ngOnInit(): void {
+    const tag = this.editingTag();
+    if (tag) {
+      this.createTagForm.controls.name.setValue(tag.name);
+    }
+  }
 
   protected createTag(): void {
     const name = this.createTagForm.controls.name.value || '';
@@ -33,5 +43,22 @@ export class CreateTagForm {
   protected cancel(): void {
     this.createTagForm.reset();
     this.tagCreationCancelled.emit();
+  }
+
+
+  protected updateTag(): void {
+    const id = this.editingTag()?.id;
+    const name = this.createTagForm.controls.name.value || '';
+    if (!id) {
+      return;
+    }
+    this.tagsService.updateTag(id, name).subscribe(() => {
+      const updatedTag: TagResponse = {
+        id: id,
+        name: name
+      };
+      this.tagUpdated.emit(updatedTag);
+      this.createTagForm.reset();
+    });
   }
 }

@@ -5,12 +5,13 @@
     </header>
     <button type="button" (click)="onShowCreateForm()">Создать тег</button>
     @if(showCreateForm()) {
-        <app-create-tag-form (tagCreated)="onTagCreated($event)" (tagCreationCancelled)="onTagCreationCancelled()"/>
+        <app-create-tag-form 
+        (tagCreated)="onTagCreated($event)" (tagCreationCancelled)="onTagCreationCancelled()" [editingTag]="editingTag()" (tagUpdated)="onTagUpdated($event)"/>
     }
     @for (tag of tags(); track tag.id) {
     <article>
         <h2>{{ tag.name }}</h2>
-        <button type="button">Редактировать</button>
+        <button type="button" (click)="onEditTag(tag)">Редактировать</button>
         <button type="button" (click)="onDeleteTag(tag.id)">Удалить</button>
     </article>
     } @empty {
