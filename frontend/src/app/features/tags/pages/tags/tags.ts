@@ -35,4 +35,6 @@ export class Tags implements OnInit {
       this.tags.update((tags) => tags.filter((tag) => tag.id !== id));
     });
   }
+
+
 }

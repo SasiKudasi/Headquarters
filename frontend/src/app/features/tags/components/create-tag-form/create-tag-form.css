@@ -10,11 +10,13 @@
 
 }
 
-.form .form-button {
-    align-self: flex-end;
+create-tag-form-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
 }
 
-.create-tag-form-container{
+.create-tag-form-container {
     position: fixed;
     inset: 0;
     z-index: 1000;

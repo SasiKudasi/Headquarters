@@ -28,4 +28,9 @@ export class CreateTagForm {
       this.createTagForm.reset();
     });
   }
+
+  protected cancel(): void {
+    this.createTagForm.reset();
+    this.tagCreated.emit(null as unknown as TagResponse);
+  }
 }
