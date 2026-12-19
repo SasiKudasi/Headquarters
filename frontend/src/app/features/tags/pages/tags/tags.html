@@ -1,0 +1,20 @@
+<section>
+    <header>
+        <h1>Теги</h1>
+        <p>Управление тегами целей и планов.</p>
+    </header>
+    <button type="button" (click)="onShowCreateForm()">Создать тег</button>
+    @if(showCreateForm()) {
+        <app-create-tag-form (tagCreated)="onTagCreated($event)"/>
+    }
+    @for (tag of tags(); track tag.id) {
+    <article>
+        <h2>{{ tag.name }}</h2>
+        <button type="button">Редактировать</button>
+        <button type="button">Удалить</button>
+    </article>
+    } @empty {
+    <p>Нет тегов для отображения.</p>
+    }
+
+</section>

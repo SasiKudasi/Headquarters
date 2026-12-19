@@ -1,0 +1,8 @@
+<div class="create-tag-form-container">
+    <form class="form" [formGroup]="createTagForm" (ngSubmit)="createTag()">
+        <h3>Создать новый тег</h3>
+        <label for="tag-name">Название тега:</label>
+        <input class="form-input" type="text" id="tag-name" formControlName="name">
+        <button class="form-button" type="submit">Создать тег</button>
+    </form>
+</div>

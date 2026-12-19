@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { Home } from './features/home/pages/home/home';
-import { Categories } from './features/categories/pages/categories/categories';
+import { Tags } from './features/tags/pages/tags/tags';
 
 export const routes: Routes = [
     {
@@ -8,8 +8,8 @@ export const routes: Routes = [
         component: Home
     },
     {
-        path: 'categories',
-        component: Categories
+        path: 'tags',
+        component: Tags
     },
     
 ];
