@@ -12,6 +12,7 @@ import { TagResponse } from '../../models/tag-response';
 export class CreateTagForm {
   private readonly tagsService = inject(TagsService);
   readonly tagCreated = output<TagResponse>();
+  readonly tagCreationCancelled = output<void>();
   readonly createTagForm = new FormGroup({
     name: new FormControl('', { nonNullable: true })
   });
@@ -31,6 +32,6 @@ export class CreateTagForm {
 
   protected cancel(): void {
     this.createTagForm.reset();
-    this.tagCreated.emit(null as unknown as TagResponse);
+    this.tagCreationCancelled.emit();
   }
 }

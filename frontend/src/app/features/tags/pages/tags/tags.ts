@@ -36,5 +36,7 @@ export class Tags implements OnInit {
     });
   }
 
-
+  protected onTagCreationCancelled(): void {
+    this.showCreateForm.set(false);
+  }
 }

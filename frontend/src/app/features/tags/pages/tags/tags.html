@@ -5,7 +5,7 @@
     </header>
     <button type="button" (click)="onShowCreateForm()">Создать тег</button>
     @if(showCreateForm()) {
-        <app-create-tag-form (tagCreated)="onTagCreated($event)"/>
+        <app-create-tag-form (tagCreated)="onTagCreated($event)" (tagCreationCancelled)="onTagCreationCancelled()"/>
     }
     @for (tag of tags(); track tag.id) {
     <article>
