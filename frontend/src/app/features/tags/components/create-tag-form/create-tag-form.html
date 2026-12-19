@@ -1,17 +1,26 @@
 <div class="create-tag-form-container">
     <form class="form" [formGroup]="createTagForm" (ngSubmit)="onSubmit()">
-        @if(this.editingTag() !== null) {
-        <h3>Редактировать тег</h3>
-        } @else {
-        <h3>Создать новый тег</h3>
-        }
+        <h3>
+            {{ editingTag() ? 'Редактировать тег' : 'Создать новый тег' }}
+        </h3>
         <label for="tag-name">Название тега:</label>
         <input class="form-input" type="text" id="tag-name" formControlName="name">
+        @let name = createTagForm.controls.name;
+
+        @if (name.invalid && (name.dirty || name.touched)) {
+            @if (name.hasError('required')) {
+            <small>Название обязательно</small>
+            } @else if (name.hasError('minlength')) {
+            <small>Минимальная длина названия — 2 символа</small>
+            } @else if (name.hasError('maxlength')) {
+            <small>Максимальная длина названия — 100 символов</small>
+            }
+        }
         <div class="create-tag-form-buttons">
-            <button class="form-button" type="submit">
+            <p-button [disabled]="createTagForm.invalid"  type="submit">
                 {{ editingTag() ? 'Сохранить изменения' : 'Создать тег' }}
-            </button>
-            <button class="form-button" type="button" (click)="cancel()">Отмена</button>
+            </p-button>
+            <p-button  type="button" (click)="cancel()">Отмена</p-button>
         </div>
     </form>
 </div>

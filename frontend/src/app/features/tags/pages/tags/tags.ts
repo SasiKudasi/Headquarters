@@ -1,11 +1,12 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
 import { TagsService } from '../../services/tags-service';
-import { ReactiveFormsModule } from '@angular/forms';
 import { TagResponse } from '../../models/tag-response';
 import { CreateTagForm } from '../../components/create-tag-form/create-tag-form';
+import { ButtonModule } from 'primeng/button';
+
 @Component({
   selector: 'app-tags',
-  imports: [ReactiveFormsModule, CreateTagForm],
+  imports: [ButtonModule, CreateTagForm],
   templateUrl: './tags.html',
   styleUrl: './tags.css',
 })

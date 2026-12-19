@@ -1,21 +1,29 @@
-<section>
-    <header>
-        <h1>Теги</h1>
-        <p>Управление тегами целей и планов.</p>
+<section class="flex flex-col gap-6 p-6">
+    <header class="flex items-center justify-between">
+        <h1 class="text-2xl font-bold">Теги</h1>
+
+        <p-button label="Создать тег" icon="pi pi-plus" (onClick)="onShowCreateForm()" />
     </header>
-    <button type="button" (click)="onShowCreateForm()">Создать тег</button>
     @if(showCreateForm()) {
-        <app-create-tag-form 
-        (tagCreated)="onTagCreated($event)" (tagCreationCancelled)="onTagCreationCancelled()" [editingTag]="editingTag()" (tagUpdated)="onTagUpdated($event)"/>
+    <app-create-tag-form (tagCreated)="onTagCreated($event)" (tagCreationCancelled)="onTagCreationCancelled()"
+        [editingTag]="editingTag()" (tagUpdated)="onTagUpdated($event)" />
     }
-    @for (tag of tags(); track tag.id) {
-    <article>
-        <h2>{{ tag.name }}</h2>
-        <button type="button" (click)="onEditTag(tag)">Редактировать</button>
-        <button type="button" (click)="onDeleteTag(tag.id)">Удалить</button>
-    </article>
-    } @empty {
-    <p>Нет тегов для отображения.</p>
-    }
+    <div class="flex flex-wrap gap-4">
+        @for (tag of tags(); track tag.id) {
+        <article class="flex flex-col items-center bg-white p-2 rounded-lg w-fit gap-2">
+            <h2 class="font-semibold">{{ tag.name }}</h2>
+            <div class="flex gap-4">
+                <p-button size="small" icon="pi pi-pencil" type="button" severity="secondary" ariaLabel="редактировать"
+                    (click)="onEditTag(tag)"></p-button>
+                <p-button size="small" icon="pi pi-trash" type="button" severity="danger"
+                    (click)="onDeleteTag(tag.id)"></p-button>
+
+            </div>
+        </article>
+        } @empty {
+        <p>Нет тегов для отображения.</p>
+        }
+    </div>
+
 
 </section>

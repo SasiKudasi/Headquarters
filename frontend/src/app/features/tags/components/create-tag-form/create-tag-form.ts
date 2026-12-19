@@ -1,11 +1,13 @@
 import { Component, inject, input, OnInit, output } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { TagsService } from '../../services/tags-service';
 import { TagResponse } from '../../models/tag-response';
+import { ButtonModule } from 'primeng/button';
+
 
 @Component({
   selector: 'app-create-tag-form',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, ButtonModule],
   templateUrl: './create-tag-form.html',
   styleUrl: './create-tag-form.css',
 })
@@ -14,10 +16,17 @@ export class CreateTagForm implements OnInit {
   private readonly tagsService = inject(TagsService);
   readonly tagCreated = output<TagResponse>();
   readonly tagCreationCancelled = output<void>();
-  readonly editingTag = input<TagResponse | null>();
+  readonly editingTag = input<TagResponse | null>(null);
   readonly tagUpdated = output<TagResponse>();
   readonly createTagForm = new FormGroup({
-    name: new FormControl('', { nonNullable: true })
+    name: new FormControl('', {
+      nonNullable: true,
+      validators: [
+        Validators.required,
+        Validators.minLength(2),
+        Validators.maxLength(100)
+      ]
+    })
   });
 
 
@@ -29,14 +38,22 @@ export class CreateTagForm implements OnInit {
   }
 
   protected createTag(): void {
-    const name = this.createTagForm.controls.name.value || '';
-    this.tagsService.createTag(name).subscribe((response) => {
-      const newTag: TagResponse = {
-        id: response.id,
-        name: name
-      };
-      this.tagCreated.emit(newTag);
-      this.createTagForm.reset();
+    const name = this.createTagForm.controls.name.value;
+    this.tagsService.createTag(name).subscribe({
+      next: (response) => {
+        const newTag: TagResponse = {
+          id: response.id,
+          name: name
+        };
+        this.tagCreated.emit(newTag);
+        this.createTagForm.reset();
+      },
+      error: (error) => {
+        console.log(error);
+      },
+      complete: () => {
+        console.log('Завершено');
+      }
     });
   }
 
@@ -47,6 +64,9 @@ export class CreateTagForm implements OnInit {
 
 
   protected onSubmit(): void {
+    if (this.createTagForm.invalid) {
+      return;
+    }
     if (this.editingTag()) {
       this.updateTag();
     } else {
