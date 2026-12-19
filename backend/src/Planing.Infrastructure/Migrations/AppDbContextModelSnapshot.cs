@@ -16,7 +16,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261206132413_Initial";
+    public override string LastMigrationId => "20261219143536_ReplaceCategoriesWithTags";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -27,29 +27,40 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
         NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-        modelBuilder.Entity("Planing.Core.Categories.Category", b =>
+        modelBuilder.Entity("GoalTags", b =>
             {
-                b.Property<Guid>("Id")
-                    .ValueGeneratedOnAdd()
+                b.Property<Guid>("GoalId")
                     .HasColumnType("uuid");
 
-                b.Property<string>("Name")
-                    .IsRequired()
-                    .HasMaxLength(100)
-                    .HasColumnType("character varying(100)");
+                b.Property<Guid>("TagId")
+                    .HasColumnType("uuid");
 
-                b.HasKey("Id");
+                b.HasKey("GoalId", "TagId");
 
-                b.ToTable("Categories");
+                b.HasIndex("TagId");
+
+                b.ToTable("GoalTags");
+            });
+
+        modelBuilder.Entity("PlanTags", b =>
+            {
+                b.Property<Guid>("PlanId")
+                    .HasColumnType("uuid");
+
+                b.Property<Guid>("TagId")
+                    .HasColumnType("uuid");
+
+                b.HasKey("PlanId", "TagId");
+
+                b.HasIndex("TagId");
+
+                b.ToTable("PlanTags");
             });
 
         modelBuilder.Entity("Planing.Core.Goals.Goal", b =>
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("CategoryId")
                     .HasColumnType("uuid");
 
                 b.Property<DateTime>("CreatedAt")
@@ -73,8 +84,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("Id");
 
-                b.HasIndex("CategoryId");
-
                 b.ToTable("Goals");
             });
 
@@ -82,9 +91,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
             {
                 b.Property<Guid>("Id")
                     .ValueGeneratedOnAdd()
-                    .HasColumnType("uuid");
-
-                b.Property<Guid>("CategoryId")
                     .HasColumnType("uuid");
 
                 b.Property<DateTime>("CreatedAt")
@@ -110,8 +116,6 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("integer");
 
                 b.HasKey("Id");
-
-                b.HasIndex("CategoryId");
 
                 b.HasIndex("GoalId");
 
@@ -141,31 +145,58 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
                 b.ToTable("PlanItems");
             });
 
-        modelBuilder.Entity("Planing.Core.Goals.Goal", b =>
+        modelBuilder.Entity("Planing.Core.Tags.Tag", b =>
             {
-                b.HasOne("Planing.Core.Categories.Category", "Category")
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid");
+
+                b.Property<string>("Name")
+                    .IsRequired()
+                    .HasMaxLength(100)
+                    .HasColumnType("character varying(100)");
+
+                b.HasKey("Id");
+
+                b.ToTable("Tags");
+            });
+
+        modelBuilder.Entity("GoalTags", b =>
+            {
+                b.HasOne("Planing.Core.Goals.Goal", null)
                     .WithMany()
-                    .HasForeignKey("CategoryId")
-                    .OnDelete(DeleteBehavior.Restrict)
+                    .HasForeignKey("GoalId")
+                    .OnDelete(DeleteBehavior.Cascade)
                     .IsRequired();
 
-                b.Navigation("Category");
+                b.HasOne("Planing.Core.Tags.Tag", null)
+                    .WithMany()
+                    .HasForeignKey("TagId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+            });
+
+        modelBuilder.Entity("PlanTags", b =>
+            {
+                b.HasOne("Planing.Core.Plans.Plan", null)
+                    .WithMany()
+                    .HasForeignKey("PlanId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
+
+                b.HasOne("Planing.Core.Tags.Tag", null)
+                    .WithMany()
+                    .HasForeignKey("TagId")
+                    .OnDelete(DeleteBehavior.Cascade)
+                    .IsRequired();
             });
 
         modelBuilder.Entity("Planing.Core.Plans.Plan", b =>
             {
-                b.HasOne("Planing.Core.Categories.Category", "Category")
-                    .WithMany()
-                    .HasForeignKey("CategoryId")
-                    .OnDelete(DeleteBehavior.Restrict)
-                    .IsRequired();
-
                 b.HasOne("Planing.Core.Goals.Goal", "Goal")
                     .WithMany("Plans")
                     .HasForeignKey("GoalId")
                     .OnDelete(DeleteBehavior.SetNull);
-
-                b.Navigation("Category");
 
                 b.Navigation("Goal");
             });

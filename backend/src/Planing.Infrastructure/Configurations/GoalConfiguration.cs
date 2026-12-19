@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Planing.Core.Goals;
 
@@ -21,10 +21,17 @@ internal sealed class GoalConfiguration : IEntityTypeConfiguration<Goal>
         builder.Property(g => g.CreatedAt)
             .IsRequired();
 
-        builder.HasOne(g => g.Category)
+        builder.HasMany(entity => entity.Tags)
             .WithMany()
-            .HasForeignKey(g => g.CategoryId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .UsingEntity(
+                "GoalTags",
+                right => right.HasOne(typeof(Planing.Core.Tags.Tag)).WithMany().HasForeignKey("TagId"),
+                left => left.HasOne(typeof(Goal)).WithMany().HasForeignKey("GoalId"),
+                join => join.HasKey("GoalId", "TagId"));
+
+        builder.Navigation(entity => entity.Tags)
+            .HasField("_tags")
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
 
         builder.HasMany(g => g.Plans)
             .WithOne(p => p.Goal)

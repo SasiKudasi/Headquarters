@@ -1,6 +1,6 @@
 using Core.Shared.Entities;
 using Core.Shared.ResultModels;
-using Planing.Core.Categories;
+using Planing.Core.Tags;
 using Planing.Core.Enums;
 using Planing.Core.Plans;
 
@@ -15,8 +15,8 @@ public class Goal : Entity<Guid>
 
     public string Name { get; private set; } = string.Empty;
     public string Description { get; private set; } = string.Empty;
-    public Guid CategoryId { get; private set; }
-    public Category Category { get; private set; } = null!;
+    private readonly List<Tag> _tags = [];
+    public IReadOnlyList<Tag> Tags => _tags.AsReadOnly();
     public IReadOnlyList<Plan> Plans => _plans.AsReadOnly();
     public DateTime CreatedAt { get; private set; }
     public DateTime? Deadline { get; private set; }
@@ -25,7 +25,7 @@ public class Goal : Entity<Guid>
     {
     }
 
-    public static Goal Create(string name, string? description, Category category, DateTime? deadline)
+    public static Goal Create(string name, string? description, IEnumerable<Tag> tags, DateTime? deadline)
     {
         var goal = new Goal
         {
@@ -45,7 +45,7 @@ public class Goal : Entity<Guid>
             return goal;
         }
 
-        goal.UpdateCategory(category);
+        goal.UpdateTags(tags);
         if (goal.IsValid)
         {
             goal.UpdateDeadline(deadline);
@@ -73,20 +73,27 @@ public class Goal : Entity<Guid>
         }
         Description = description;
     }
-    public void UpdateCategory(Category category)
+    public void UpdateTags(IEnumerable<Tag> tags)
     {
-        if (category is null)
+        ArgumentNullException.ThrowIfNull(tags);
+        var selected = new List<Tag>();
+        var ids = new HashSet<Guid>();
+        foreach (var tag in tags)
         {
-            SetError(new ErrorModel(ErrorType.ValidationError, "Category is null"));
-            return;
+            if (tag is null || !tag.IsValid)
+            {
+                SetError(tag?.Error ?? new ErrorModel(ErrorType.ValidationError, "Invalid tag"));
+                return;
+            }
+
+            if (ids.Add(tag.Id))
+            {
+                selected.Add(tag);
+            }
         }
-        if (category.Error is { } error)
-        {
-            SetError(error);
-            return;
-        }
-        Category = category;
-        CategoryId = category.Id;
+
+        _tags.Clear();
+        _tags.AddRange(selected);
     }
     public void UpdateDeadline(DateTime? deadline)
     {

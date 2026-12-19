@@ -1,5 +1,5 @@
-﻿using Microsoft.EntityFrameworkCore;
-using Planing.Core.Categories;
+using Microsoft.EntityFrameworkCore;
+using Planing.Core.Tags;
 using Planing.Core.Goals;
 using Planing.Core.Plans;
 using Planing.Infrastructure.Database.Configurations;
@@ -9,7 +9,7 @@ namespace Planing.Infrastructure.Database;
 public class AppDbContext : DbContext
 {
 
-    public DbSet<Category> Categories { get; init; }
+    public DbSet<Tag> Tags { get; init; }
     public DbSet<Goal> Goals { get; init; }
     public DbSet<Plan> Plans { get; init; }
     public DbSet<PlanItem> PlanItems { get; init; }
@@ -21,7 +21,7 @@ public class AppDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-        modelBuilder.ApplyConfiguration(new CategoryConfiguration());
+        modelBuilder.ApplyConfiguration(new TagConfiguration());
         modelBuilder.ApplyConfiguration(new GoalConfiguration());
         modelBuilder.ApplyConfiguration(new PlanConfiguration());
         modelBuilder.ApplyConfiguration(new PlanItemConfiguration());

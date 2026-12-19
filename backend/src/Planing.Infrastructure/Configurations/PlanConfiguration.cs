@@ -1,4 +1,4 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Planing.Core.Plans;
 
@@ -21,10 +21,17 @@ internal sealed class PlanConfiguration : IEntityTypeConfiguration<Plan>
         builder.Property(p => p.CreatedAt)
             .IsRequired();
 
-        builder.HasOne(p => p.Category)
+        builder.HasMany(entity => entity.Tags)
             .WithMany()
-            .HasForeignKey(p => p.CategoryId)
-            .OnDelete(DeleteBehavior.Restrict);
+            .UsingEntity(
+                "PlanTags",
+                right => right.HasOne(typeof(Planing.Core.Tags.Tag)).WithMany().HasForeignKey("TagId"),
+                left => left.HasOne(typeof(Plan)).WithMany().HasForeignKey("PlanId"),
+                join => join.HasKey("PlanId", "TagId"));
+
+        builder.Navigation(entity => entity.Tags)
+            .HasField("_tags")
+            .UsePropertyAccessMode(PropertyAccessMode.Field);
 
         builder.HasMany(p => p.Items)
             .WithOne(i => i.Plan)

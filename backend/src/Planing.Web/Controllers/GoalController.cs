@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc;
 
 namespace Planing.Web.Controllers
 {
@@ -6,7 +6,7 @@ namespace Planing.Web.Controllers
     public class GoalController : ControllerBase
     {
         [HttpGet("goals")]
-        public async Task<IActionResult> GetGoals([FromQuery] Guid? categoryId, CancellationToken cancellationToken)
+        public async Task<IActionResult> GetGoals([FromQuery] Guid[]? tagIds, CancellationToken cancellationToken)
         {
             return Ok();
         }
