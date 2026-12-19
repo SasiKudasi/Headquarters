@@ -29,4 +29,10 @@ export class Tags implements OnInit {
   protected onShowCreateForm(): void {
     this.showCreateForm.set(true);
   }
+
+  protected onDeleteTag(id: string): void {
+    this.tagsService.deleteTag(id).subscribe(() => {
+      this.tags.update((tags) => tags.filter((tag) => tag.id !== id));
+    });
+  }
 }

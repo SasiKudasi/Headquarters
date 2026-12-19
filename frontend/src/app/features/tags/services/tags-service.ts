@@ -22,4 +22,9 @@ export class TagsService {
       }
     });
   }
+
+  public deleteTag(id: string): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/tags/${id}`);
+  }
+
 }
