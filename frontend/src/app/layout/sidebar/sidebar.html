@@ -1,13 +1,37 @@
-<aside class="sidebar">
+<aside [class.w-16]="isCollapsed()" [class.w-60]="!isCollapsed()"
+    class="bg-gray-100 h-full border-r border-gray-200 transition-all duration-300 p-2">
+    <p-button [icon]="isCollapsed() ? 'pi pi-angle-right' : 'pi pi-angle-left'" [text]="true"
+        [ariaLabel]="isCollapsed() ? 'Раскрыть меню' : 'Свернуть меню'" (onClick)="toggleSidebar()" />
     <nav>
-        <ul>
-            <li><a routerLink="/" 
-                routerLinkActive="active"
-                [routerLinkActiveOptions]="{ exact: true }"
-                >Главная</a></li>
-            <li><a routerLink="/tags" routerLinkActive="active">Теги</a></li>
-            <li><a routerLink="/goals" routerLinkActive="active">Цели</a></li>
-            <li><a routerLink="/plans" routerLinkActive="active">Планы</a></li>
+        <ul class="flex flex-col gap-2">
+            <li>
+                <a routerLink="/" aria-label="Главная"
+                    class="flex items-center justify-center gap-3 w-full p-3 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors">
+                    <i class="pi pi-home"></i>
+                    <span [class.hidden]="isCollapsed()">Главная</span>
+                </a>
+            </li>
+            <li>
+                <a routerLink="/tags" aria-label="Теги" routerLinkActive="bg-primary-contrast font-semibold"
+                    class="flex items-center justify-center gap-3 w-full p-3 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors">
+                    <i class="pi pi-tags"></i>
+                    <span [class.hidden]="isCollapsed()">Теги</span>
+                </a>
+            </li>
+            <li>
+                <a routerLink="/goals" aria-label="Цели" routerLinkActive="bg-primary-contrast font-semibold"
+                    class="flex items-center justify-center gap-3 w-full p-3 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors">
+                    <i class="pi pi-bullseye"></i>
+                    <span [class.hidden]="isCollapsed()">Цели</span>
+                </a>
+            </li>
+            <li>
+                <a routerLink="/plans" aria-label="Планы" routerLinkActive="bg-primary-contrast font-semibold"
+                    class="flex items-center justify-center gap-3 w-full p-3 rounded-lg text-gray-700 hover:bg-gray-200 transition-colors">
+                    <i class="pi pi-calendar"></i>
+                    <span [class.hidden]="isCollapsed()">Планы</span>
+                </a>
+            </li>
         </ul>
     </nav>
 </aside>
