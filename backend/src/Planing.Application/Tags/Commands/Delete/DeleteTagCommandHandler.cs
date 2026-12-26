@@ -4,7 +4,7 @@ using Core.Shared.ResultModelsl;
 
 namespace Planing.Application.Tags.Commands.Delete;
 
-internal class DeleteTagCommandHandler(ITagRepository repo) : ICommandHandler<DeleteTagCommand>
+internal class DeleteTagCommandHandler(ITagWriteRepository repo) : ICommandHandler<DeleteTagCommand>
 {
     public async Task<Result> HandleAsync(DeleteTagCommand command, CancellationToken cancellationToken = default)
     {

@@ -4,7 +4,7 @@ using Planing.Core.Tags;
 
 namespace Planing.Application.Tags.Commands.Create;
 
-internal class CreateTagCommandHandler(ITagRepository repo) : ICommandHandler<Guid, CreateTagCommand>
+internal class CreateTagCommandHandler(ITagWriteRepository repo) : ICommandHandler<Guid, CreateTagCommand>
 {
     public async Task<Result<Guid>> HandleAsync(CreateTagCommand command, CancellationToken cancellationToken = default)
     {

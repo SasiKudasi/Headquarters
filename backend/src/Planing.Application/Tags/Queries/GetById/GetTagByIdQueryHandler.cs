@@ -5,7 +5,7 @@ using Core.Shared.ResultModelsl;
 
 namespace Planing.Application.Tags.Queries.GetById;
 
-public sealed class GetTagByIdQueryHandler(ITagRepository repo) : IQueryHandler<TagResponse, GetTagByIdQuery>
+public sealed class GetTagByIdQueryHandler(ITagReadRepository repo) : IQueryHandler<TagResponse, GetTagByIdQuery>
 {
     public async Task<Result<TagResponse>> HandleAsync(GetTagByIdQuery command, CancellationToken cancellationToken = default)
     {
@@ -14,6 +14,6 @@ public sealed class GetTagByIdQueryHandler(ITagRepository repo) : IQueryHandler<
         {
             return Result<TagResponse>.Failure(new ErrorModel(ErrorType.NotFound, $"Tag with id {command.Id} not found"));
         }
-        return Result<TagResponse>.Success(new TagResponse(tag.Id, tag.Name));
+        return Result<TagResponse>.Success(tag);
     }
 }

@@ -4,7 +4,7 @@ using Core.Shared.ResultModelsl;
 
 namespace Planing.Application.Tags.Commands.Update;
 
-internal class UpdateTagCommandHandler(ITagRepository repo) : ICommandHandler<Guid, UpdateTagCommand>
+internal class UpdateTagCommandHandler(ITagWriteRepository repo) : ICommandHandler<Guid, UpdateTagCommand>
 {
     public async Task<Result<Guid>> HandleAsync(UpdateTagCommand command, CancellationToken cancellationToken = default)
     {
@@ -20,7 +20,7 @@ internal class UpdateTagCommandHandler(ITagRepository repo) : ICommandHandler<Gu
             return Result<Guid>.Failure(tag.Error!);
         }
 
-        await repo.UpdateAsync(tag, cancellationToken);
+        await repo.SaveChangesAsync(cancellationToken);
         return Result<Guid>.Success(tag.Id);
     }
 }
